@@ -4,6 +4,8 @@ import { Search, Store, MapPin, Wrench, CreditCard, Heart, ShoppingCart, User } 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { motion } from "framer-motion"
+import { AuthDialog } from "./auth/AuthDialog"
+import { CartSidebar } from "./cart/CartSidebar"
 
 export function Header() {
   const [searchQuery, setSearchQuery] = useState("")
@@ -162,9 +164,8 @@ export function Header() {
                 );
               })}
               
-              {/* Shopping Cart with animated badge */}
-              <motion.li 
-                className="relative"
+              {/* Shopping Cart */}
+              <motion.li
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 1.1 }}
@@ -173,58 +174,17 @@ export function Header() {
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <Button 
-                    variant="ghost" 
-                    onClick={() => alert('Carrito de compras: 1 producto agregado')}
-                    className="text-white hover:text-[#FDBD24] hover:bg-white/10 transition-all duration-300 hover:shadow-lg cursor-pointer"
-                  >
-                    <motion.div
-                      whileHover={{ rotate: [0, -15, 15, 0] }}
-                      transition={{ duration: 0.4 }}
-                    >
-                      <ShoppingCart className="h-5 w-5" />
-                    </motion.div>
-                    <motion.span 
-                      className="absolute -top-1 -right-1 bg-[#FDBD24] text-[#7100E4] text-xs font-bold rounded-full h-4 w-4 flex items-center justify-center"
-                      animate={{
-                        scale: [1, 1.2, 1],
-                        rotate: [0, 10, -10, 0]
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        ease: "easeInOut"
-                      }}
-                    >
-                      1
-                    </motion.span>
-                  </Button>
+                  <CartSidebar />
                 </motion.div>
               </motion.li>
               
-              {/* User Profile */}
+              {/* Auth Buttons */}
               <motion.li
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 1.2 }}
               >
-                <motion.div
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <Button 
-                    variant="ghost" 
-                    onClick={() => alert('Perfil de usuario - Iniciar sesión o registrarse')}
-                    className="text-white hover:text-[#FDBD24] hover:bg-white/10 transition-all duration-300 hover:shadow-lg cursor-pointer"
-                  >
-                    <motion.div
-                      whileHover={{ rotate: [0, 360] }}
-                      transition={{ duration: 0.6 }}
-                    >
-                      <User className="h-5 w-5" />
-                    </motion.div>
-                  </Button>
-                </motion.div>
+                <AuthDialog />
               </motion.li>
             </ul>
           </motion.nav>

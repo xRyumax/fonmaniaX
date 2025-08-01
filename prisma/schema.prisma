@@ -1,182 +1,227 @@
 // Archivo de esquema de Prisma para Fonmania
-// Más información en: https://pris.ly/d/prisma-schema
+// Actualizado según el diagrama UML proporcionado.
 
-// 1. Configuración de la base de datos
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
-// 2. Generador del cliente de Prisma
 generator client {
   provider = "prisma-client-js"
 }
 
-// Roles para los empleados del sistema
+// --- ENUMS ---
 enum Rol {
-  ADMIN      // Luis, Alexander - Control total
-  SUPERVISOR // Puede modificar precios, stock, etc.
-  VENDEDOR   // Empleado de tienda - Registra ventas
+  ADMIN
+  SUPERVISOR
+  VENDEDOR
 }
 
-// Estado de una venta o pedido
+enum TipoProducto {
+  CELULAR
+  ACCESORIO
+}
+
 enum EstadoVenta {
-  PENDIENTE  // Pedido iniciado pero no pagado (ej. por WhatsApp)
-  PAGADO     // Pagado completamente
-  ENVIADO    // Enviado (para ventas con delivery)
-  CANCELADO  // Venta cancelada
+  PENDIENTE
+  COMPLETADA
+  CANCELADA
 }
 
-// Estado de una solicitud de crédito
-enum EstadoCredito {
-  PENDIENTE  // Solicitud en evaluación
-  APROBADO   // Crédito aprobado
-  RECHAZADO  // Crédito rechazado
+// --- ENTIDADES PRINCIPALES ---
+
+model Tienda {
+  id            String   @id @default(cuid())
+  nombre        String   @db.VarChar(100)
+  direccion     String   @db.VarChar(200)
+  telefono      String   @db.VarChar(15)
+  horario       String?  @db.VarChar(50)
+  ubicacion_gps String?  @db.VarChar(100)
+  creadoEn      DateTime @default(now())
+
+  empleados  Usuario[]
+  inventario Inventario[]
+  ventas     Venta[]
 }
 
-// -- MODELOS (Tablas de la base de datos) --
-
-// Modelo para los empleados que usan el sistema
 model Usuario {
   id           String   @id @default(cuid())
-  nombre       String
-  email        String   @unique
-  hashPassword String   // Guardar siempre el hash de la contraseña, no el texto plano
+  nombre       String   @db.VarChar(100)
+  email        String   @unique @db.VarChar(100)
+  hashPassword String   @db.VarChar(255)
+  telefono     String?  @db.VarChar(15)
   rol          Rol      @default(VENDEDOR)
+  activo       Boolean  @default(true)
   tiendaId     String
-  tienda       Tienda   @relation(fields: [tiendaId], references: [id])
-  
-  // Un vendedor puede realizar muchas ventas
-  ventas       Venta[]  @relation("VentasVendedor")
-  
   creadoEn     DateTime @default(now())
-  actualizadoEn DateTime @updatedAt
+
+  tienda Tienda  @relation(fields: [tiendaId], references: [id])
+  ventas Venta[]
 }
 
-// Modelo para las tiendas físicas
-model Tienda {
-  id        String   @id @default(cuid())
-  nombre    String   @unique
-  direccion String
-  
-  // Una tienda tiene muchos empleados
-  empleados Usuario[]
-  
-  // Una tienda tiene muchas ventas
-  ventas    Venta[]
-  
-  // El inventario específico de esta tienda
-  inventario InventarioTienda[]
-  
-  creadoEn  DateTime @default(now())
+model Cliente {
+  id           String   @id @default(cuid())
+  nombre       String   @db.VarChar(100)
+  email        String   @unique @db.VarChar(100)
+  dni          String   @unique @db.VarChar(20)
+  hashPassword String   @db.VarChar(255)
+  creadoEn     DateTime @default(now())
+
+  telefonos   ClienteTelefono[]
+  direcciones DireccionCliente[]
+  ventas      Venta[]
+  carrito     Carrito? // Un cliente tiene un carrito
+  favoritos   Favorito[]
 }
 
-// Modelo para los productos (celulares, accesorios, etc.)
 model Producto {
-  id          String   @id @default(cuid())
-  codigoModelo String  @unique // El código de modelo (ej. "M770")
-  nombre      String   // ej. "Samsung A55"
-  descripcion String?
-  precio      Decimal  // Usar Decimal para precios para evitar errores de punto flotante
-  imagenes    String[] // Un array de URLs para las imágenes del producto
-  
-  // Relación con el inventario de cada tienda
-  inventario  InventarioTienda[]
-  
-  // Relación con los items de una venta
-  itemsVenta  ItemVenta[]
-  
-  // Cada producto es proveído por un distribuidor
-  proveedorId String?
-  proveedor   Proveedor? @relation(fields: [proveedorId], references: [id])
-  
-  creadoEn    DateTime @default(now())
+  id           String       @id @default(cuid())
+  codigoModelo String       @unique @db.VarChar(50)
+  nombre       String       @db.VarChar(100)
+  descripcion  String?      @db.Text
+  marca        String       @db.VarChar(50)
+  precio       Decimal      @db.Decimal(12, 2)
+  imagenes     String[]
+  tipo         TipoProducto
+
+  // Campos específicos para Celular
+  sistema_operativo String? @db.VarChar(30)
+  ram               String? @db.VarChar(10)
+  almacenamiento    String? @db.VarChar(10)
+  bateria           String? @db.VarChar(15)
+  camara            String? @db.VarChar(30)
+  conectividad      String? @db.VarChar(100)
+
+  // Campos específicos para Accesorio
+  compatible_con String? @db.VarChar(100)
+  color          String? @db.VarChar(20)
+  material       String? @db.VarChar(30)
+
+  creadoEn      DateTime @default(now())
   actualizadoEn DateTime @updatedAt
+
+  inventario   Inventario[]
+  itemsVenta   ItemVenta[]
+  itemsCarrito CarritoItem[]
+  favoritos    Favorito[]
+  Proveedor    Proveedor?    @relation(fields: [proveedorId], references: [id])
+  proveedorId  String?
 }
 
-// Tabla intermedia para manejar el stock por producto y por tienda (Muchos a Muchos)
-model InventarioTienda {
-  cantidad   Int     // Cantidad de este producto en esta tienda
-  productoId String
-  tiendaId   String
-  producto   Producto @relation(fields: [productoId], references: [id])
-  tienda     Tienda   @relation(fields: [tiendaId], references: [id])
-  
-  // Se asegura que cada producto solo pueda tener una entrada de stock por tienda
+// --- TABLAS RELACIONALES Y DE TRANSACCIONES ---
+
+model ClienteTelefono {
+  id        String  @id @default(cuid())
+  numero    String  @db.VarChar(20)
+  tipo      String  @default("CELULAR") @db.VarChar(20)
+  clienteId String
+  cliente   Cliente @relation(fields: [clienteId], references: [id])
+}
+
+model DireccionCliente {
+  id         String  @id @default(cuid())
+  alias      String  @db.VarChar(50)
+  direccion  String  @db.VarChar(200)
+  referencia String? @db.VarChar(100)
+  clienteId  String
+  cliente    Cliente @relation(fields: [clienteId], references: [id])
+  ventas     Venta[]
+}
+
+model Inventario {
+  productoId  String
+  tiendaId    String
+  cantidad    Int     @default(0)
+  stockMinimo Int     @default(5)
+  ubicacion   String? @db.VarChar(50)
+
+  producto Producto @relation(fields: [productoId], references: [id])
+  tienda   Tienda   @relation(fields: [tiendaId], references: [id])
+
   @@id([productoId, tiendaId])
 }
 
-// Modelo para los clientes (diferente a los empleados/usuarios)
-model Cliente {
-  id       String   @id @default(cuid())
-  nombre   String
-  email    String   @unique
-  telefono String?
-  dni      String   @unique // DNI del cliente, importante para créditos
-  
-  // Un cliente puede tener muchas ventas/pedidos
-  ventas   Venta[]
-  
-  creadoEn DateTime @default(now())
-}
-
-// Modelo para las Ventas / Pedidos
 model Venta {
-  id          String      @id @default(cuid())
-  montoTotal  Decimal
-  estado      EstadoVenta @default(PENDIENTE)
-  
-  // Relaciones con otras tablas
-  clienteId   String
-  cliente     Cliente     @relation(fields: [clienteId], references: [id])
-  
-  vendedorId  String
-  vendedor    Usuario     @relation("VentasVendedor", fields: [vendedorId], references: [id])
-  
-  tiendaId    String
-  tienda      Tienda      @relation(fields: [tiendaId], references: [id])
-  
-  // Los productos que se incluyeron en esta venta
-  items       ItemVenta[]
-  
-  // La solicitud de crédito asociada a esta venta (si la hay)
-  solicitudCredito SolicitudCredito?
-  
-  creadoEn    DateTime    @default(now())
-  actualizadoEn DateTime  @updatedAt
+  id               String      @id @default(cuid())
+  montoTotal       Decimal     @db.Decimal(12, 2)
+  estado           EstadoVenta @default(PENDIENTE)
+  metodoPago       String      @db.VarChar(20)
+  clienteId        String
+  vendedorId       String
+  tiendaId         String
+  direccionEnvioId String?
+  esOnline         Boolean
+  creadoEn         DateTime    @default(now())
+
+  cliente        Cliente           @relation(fields: [clienteId], references: [id])
+  vendedor       Usuario           @relation(fields: [vendedorId], references: [id])
+  tienda         Tienda            @relation(fields: [tiendaId], references: [id])
+  direccionEnvio DireccionCliente? @relation(fields: [direccionEnvioId], references: [id])
+  items          ItemVenta[]
+  credito        Credito? // Una venta puede tener un crédito asociado
 }
 
-// Tabla intermedia para los productos dentro de una venta
 model ItemVenta {
-  id            String   @id @default(cuid())
-  ventaId       String
-  venta         Venta    @relation(fields: [ventaId], references: [id])
-  productoId    String
-  producto      Producto @relation(fields: [productoId], references: [id])
-  cantidad      Int
-  precioAlVender Decimal // Guarda el precio al momento de la venta por si cambia en el futuro
+  id             String  @id @default(cuid())
+  cantidad       Int
+  precioUnitario Decimal @db.Decimal(10, 2)
+  descuento      Decimal @default(0.00) @db.Decimal(5, 2)
+  ventaId        String
+  productoId     String
+
+  venta    Venta    @relation(fields: [ventaId], references: [id])
+  producto Producto @relation(fields: [productoId], references: [id])
 }
 
-// Modelo para las solicitudes de crédito
-model SolicitudCredito {
-  id                String        @id @default(cuid())
-  empresaFinanciera String        // "PayJoy", "Cres", etc.
-  estado            EstadoCredito @default(PENDIENTE)
-  montoFinanciado   Decimal
-  cuotaInicial      Decimal       // El 30% inicial que se paga
-  numeroCuotas      Int           // Número de cuotas (3, 6, 9 meses)
-  
-  // Relación uno a uno con la Venta
-  ventaId       String @unique
-  venta         Venta  @relation(fields: [ventaId], references: [id])
-  
-  creadoEn      DateTime @default(now())
+model Credito {
+  id              String   @id @default(cuid())
+  montoFinanciado Decimal  @db.Decimal(12, 2)
+  cuotaInicial    Decimal  @db.Decimal(12, 2)
+  numeroCuotas    Int
+  tasaInteres     Decimal? @db.Decimal(5, 2)
+  ventaId         String   @unique // Cada venta tiene un único crédito
+  creadoEn        DateTime @default(now())
+
+  venta Venta @relation(fields: [ventaId], references: [id])
+}
+
+model Carrito {
+  id            String   @id @default(cuid())
+  clienteId     String   @unique // Cada cliente tiene un único carrito
+  actualizadoEn DateTime @updatedAt
+
+  cliente Cliente       @relation(fields: [clienteId], references: [id])
+  items   CarritoItem[]
+}
+
+model CarritoItem {
+  id         String @id @default(cuid())
+  cantidad   Int    @default(1)
+  carritoId  String
+  productoId String
+
+  carrito  Carrito  @relation(fields: [carritoId], references: [id])
+  producto Producto @relation(fields: [productoId], references: [id])
+
+  @@unique([carritoId, productoId])
+}
+
+model Favorito {
+  id         String   @id @default(cuid())
+  clienteId  String
+  productoId String
+  creadoEn   DateTime @default(now())
+
+  cliente  Cliente  @relation(fields: [clienteId], references: [id])
+  producto Producto @relation(fields: [productoId], references: [id])
+
+  @@unique([clienteId, productoId])
 }
 
 // Modelo para los distribuidores o proveedores
 model Proveedor {
-  id            String     @id @default(cuid())
-  nombre        String     @unique
-  infoContacto  String?
-  productos     Producto[] // Un proveedor puede distribuir muchos productos
+  id           String     @id @default(cuid())
+  nombre       String     @unique
+  infoContacto String?
+  productos    Producto[] // Un proveedor puede distribuir muchos productos
 }

@@ -8,6 +8,7 @@ import Image from 'next/image'
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { useCart } from '@/context/CartContext'
 
 // Animation variants for staggered children
 import type { Variants } from 'framer-motion';
@@ -40,6 +41,7 @@ const itemVariants: Variants = {
 };
 
 export function ProductSection() {
+  const { addToCart } = useCart()
   const [activeCategory, setActiveCategory] = useState("Celulares")
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
   const [isFilterOpen, setIsFilterOpen] = useState(false)
@@ -64,6 +66,7 @@ export function ProductSection() {
   const products = [
     // iPhone Series
     {
+      id: 1,
       name: "iPhone 15 Pro Max 256GB",
       price: 4299,
       originalPrice: 4599,
@@ -77,6 +80,7 @@ export function ProductSection() {
       color: "Titanio Natural"
     },
     {
+      id: 2,
       name: "iPhone 15 Pro 128GB",
       price: 3799,
       originalPrice: 4099,
@@ -90,6 +94,7 @@ export function ProductSection() {
       color: "Azul Titanio"
     },
     {
+      id: 3,
       name: "iPhone 14 Pro Max 256GB",
       price: 3599,
       originalPrice: 3899,
@@ -103,6 +108,7 @@ export function ProductSection() {
       color: "Morado Profundo"
     },
     {
+      id: 4,
       name: "iPhone 14 128GB",
       price: 2899,
       originalPrice: 3199,
@@ -116,6 +122,7 @@ export function ProductSection() {
       color: "Azul"
     },
     {
+      id: 5,
       name: "iPhone 13 128GB",
       price: 2299,
       originalPrice: 2599,
@@ -129,6 +136,7 @@ export function ProductSection() {
       color: "Rosa"
     },
     {
+      id: 6,
       name: "iPhone 12 64GB",
       price: 1899,
       originalPrice: 2199,
@@ -144,6 +152,7 @@ export function ProductSection() {
     
     // Samsung Galaxy Series
     {
+      id: 7,
       name: "Samsung Galaxy S24 Ultra 512GB",
       price: 3899,
       originalPrice: 4199,
@@ -157,7 +166,8 @@ export function ProductSection() {
       color: "Titanio Gris"
     },
     {
-      name: "Samsung Galaxy S24+ 256GB",
+      id: 8,
+      name: "Samsung Galaxy S23+ 256GB",
       price: 3299,
       originalPrice: 3599,
       rating: 4.6,
@@ -170,7 +180,8 @@ export function ProductSection() {
       color: "Violeta"
     },
     {
-      name: "Samsung Galaxy S24 128GB",
+      id: 9,
+      name: "Samsung Galaxy S23 128GB",
       price: 2799,
       originalPrice: 3099,
       rating: 4.5,
@@ -183,7 +194,8 @@ export function ProductSection() {
       color: "Amarillo"
     },
     {
-      name: "Samsung Galaxy A55 5G 256GB",
+      id: 10,
+      name: "Samsung Galaxy Z Flip 5 256GB",
       price: 1299,
       originalPrice: 1499,
       rating: 4.4,
@@ -197,7 +209,8 @@ export function ProductSection() {
       color: "Azul Hielo"
     },
     {
-      name: "Samsung Galaxy A35 5G 128GB",
+      id: 11,
+      name: "Samsung Galaxy Z Fold 5 512GB",
       price: 999,
       originalPrice: 1199,
       rating: 4.3,
@@ -207,11 +220,12 @@ export function ProductSection() {
       image: "/Max.png",
       catName: "Max Pro",
       brand: "Samsung",
-      storage: "128GB",
-      color: "Lila"
+      storage: "512GB",
+      color: "Negro"
     },
     {
-      name: "Samsung Galaxy A25 5G 128GB",
+      id: 12,
+      name: "Samsung Galaxy A55 5G 256GB",
       price: 799,
       originalPrice: 999,
       rating: 4.2,
@@ -221,13 +235,14 @@ export function ProductSection() {
       image: "/Nia.png",
       catName: "Nia Pro",
       brand: "Samsung",
-      storage: "128GB",
-      color: "Negro"
+      storage: "256GB",
+      color: "Lila"
     },
     
     // Xiaomi Series
     {
-      name: "Xiaomi 14 Pro 256GB",
+      id: 13,
+      name: "Xiaomi 14 Ultra 512GB",
       price: 2299,
       originalPrice: 2599,
       rating: 4.6,
@@ -241,7 +256,8 @@ export function ProductSection() {
       color: "Negro"
     },
     {
-      name: "Xiaomi 13T Pro 256GB",
+      id: 14,
+      name: "Xiaomi 13T Pro 1TB",
       price: 1899,
       originalPrice: 2199,
       rating: 4.5,
@@ -255,7 +271,8 @@ export function ProductSection() {
       color: "Verde"
     },
     {
-      name: "Xiaomi Redmi Note 13 Pro 256GB",
+      id: 15,
+      name: "Redmi Note 13 Pro+ 5G 512GB",
       price: 899,
       originalPrice: 1099,
       rating: 4.4,
@@ -269,7 +286,8 @@ export function ProductSection() {
       color: "Azul"
     },
     {
-      name: "Xiaomi Redmi Note 12 128GB",
+      id: 16,
+      name: "Redmi Note 12 128GB",
       price: 649,
       originalPrice: 799,
       rating: 4.3,
@@ -285,7 +303,8 @@ export function ProductSection() {
     
     // Huawei Series
     {
-      name: "Huawei P60 Pro 256GB",
+      id: 17,
+      name: "Huawei Pura 70 Ultra 512GB",
       price: 2799,
       originalPrice: 3099,
       rating: 4.6,
@@ -299,7 +318,8 @@ export function ProductSection() {
       color: "Dorado"
     },
     {
-      name: "Huawei Nova 11 128GB",
+      id: 18,
+      name: "Huawei Mate X3 512GB",
       price: 1299,
       originalPrice: 1499,
       rating: 4.4,
@@ -315,7 +335,8 @@ export function ProductSection() {
     
     // Motorola Series
     {
-      name: "Motorola Edge 40 Pro 256GB",
+      id: 19,
+      name: "Motorola Edge 50 Ultra 1TB",
       price: 1799,
       originalPrice: 2099,
       rating: 4.5,
@@ -329,7 +350,8 @@ export function ProductSection() {
       color: "Azul"
     },
     {
-      name: "Motorola Moto G84 5G 256GB",
+      id: 20,
+      name: "Motorola G84 5G 256GB",
       price: 899,
       originalPrice: 1099,
       rating: 4.3,
@@ -343,6 +365,7 @@ export function ProductSection() {
       color: "Negro"
     },
     {
+      id: 21,
       name: "Motorola Moto G54 5G 128GB",
       price: 599,
       originalPrice: 749,
@@ -688,6 +711,7 @@ export function ProductSection() {
                       <Button 
                         className="w-full bg-[#7100E4] hover:bg-[#5A00B8] transition-colors"
                         size="sm"
+                        onClick={() => addToCart({ id: product.id, nombre: product.name, precio: product.price, imagen: product.image })}
                       >
                         <ShoppingCart className="mr-2 h-4 w-4" />
                         Agregar al carrito

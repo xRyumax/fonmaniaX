@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export function ProductSection() {
   const categories = [
@@ -13,48 +15,21 @@ export function ProductSection() {
     { name: "Otros", count: 1, active: false },
   ]
 
-  const products = [
-    {
-      name: "Motorola Moto G75 5G",
-      price: 380,
-      originalPrice: 450,
-      rating: 4.5,
-      reviews: 127,
-      buyers: 98,
-      badges: ["NUEVO", "OFERTA", "ENVÍO GRATIS"],
-      image: "/placeholder.svg?height=200&width=200",
-    },
-    {
-      name: "Honor Magic 7 Lite 5G (256GB)",
-      price: 450,
-      originalPrice: 540,
-      rating: 4.5,
-      reviews: 105,
-      buyers: 96,
-      badges: ["NUEVO", "OFERTA", "ENVÍO GRATIS"],
-      image: "/placeholder.svg?height=200&width=200",
-    },
-    {
-      name: "Apple Honor 400 Lite",
-      price: 350,
-      originalPrice: 420,
-      rating: 4.5,
-      reviews: 122,
-      buyers: 93,
-      badges: ["NUEVO", "OFERTA", "ENVÍO GRATIS"],
-      image: "/placeholder.svg?height=200&width=200",
-    },
-    {
-      name: "Samsung A26 5G (8GB/256GB)",
-      price: 1110,
-      originalPrice: 1150,
-      rating: 4.5,
-      reviews: 128,
-      buyers: 92,
-      badges: ["NUEVO", "ENVÍO GRATIS"],
-      image: "/placeholder.svg?height=200&width=200",
-    },
-  ]
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchProducts() {
+      const res = await fetch("/api/productos");
+      const data = await res.json();
+      setProducts(data);
+      setLoading(false);
+    }
+    fetchProducts();
+    if (typeof window !== "undefined") {
+      setIsAuth(!!localStorage.getItem("token"));
+    }
+  }, []);
 
   const getBadgeColor = (badge: string) => {
     switch (badge) {
@@ -68,6 +43,41 @@ export function ProductSection() {
         return "bg-gray-500"
     }
   }
+
+  const router = useRouter();
+  const [isAuth, setIsAuth] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setIsAuth(!!localStorage.getItem("token"));
+    }
+  }, []);
+
+  const handleAddToCart = async (product) => {
+    if (!localStorage.getItem("token")) {
+      alert("Debes iniciar sesión como cliente para comprar.");
+      router.push("/login");
+      return;
+    }
+    try {
+      const res = await fetch("/api/venta", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${localStorage.getItem("token")}`,
+        },
+        body: JSON.stringify({ productoId: product.id, cantidad: 1 }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        alert("¡Compra realizada con éxito!");
+      } else {
+        alert(data.error || "Error al comprar");
+      }
+    } catch (e) {
+      alert("Error de red al comprar");
+    }
+  };
 
   return (
     <section className="py-16 px-4 bg-white rounded-lg mx-4 shadow-md">
@@ -154,7 +164,10 @@ export function ProductSection() {
                 <p className="text-gray-600 text-sm text-center mb-4">{product.buyers} compraron</p>
 
                 {/* Add to Cart Button */}
-                <Button className="w-full bg-[#7100E4] text-white font-bold rounded-full hover:bg-[#FDBD24] hover:text-[#7100E4] transition duration-300">
+                <Button
+                  className="w-full bg-[#7100E4] text-white font-bold rounded-full hover:bg-[#FDBD24] hover:text-[#7100E4] transition duration-300"
+                  onClick={() => handleAddToCart(product)}
+                >
                   <ShoppingCart className="mr-2 h-4 w-4" /> Agregar
                 </Button>
               </CardContent>
