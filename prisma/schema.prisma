@@ -55,8 +55,10 @@ model Usuario {
   tiendaId     String
   creadoEn     DateTime @default(now())
 
-  tienda Tienda  @relation(fields: [tiendaId], references: [id])
-  ventas Venta[]
+  tienda         Tienda                 @relation(fields: [tiendaId], references: [id])
+  ventas         Venta[]
+  leadsAsignados Lead[]                 @relation("UsuarioLeads")
+  notificaciones NotificacionVendedor[] @relation("UsuarioNotificaciones")
 }
 
 model Cliente {
@@ -78,6 +80,7 @@ model Producto {
   id           String       @id @default(cuid())
   codigoModelo String       @unique @db.VarChar(50)
   nombre       String       @db.VarChar(100)
+  slug         String?      @db.VarChar(200)
   descripcion  String?      @db.Text
   marca        String       @db.VarChar(50)
   precio       Decimal      @db.Decimal(12, 2)
@@ -97,6 +100,13 @@ model Producto {
   color          String? @db.VarChar(20)
   material       String? @db.VarChar(30)
 
+  // Integración con clasificaciones y metadatos opcionales
+  categoriaId  String?
+  marcaId      String?
+  categoria    Categoria? @relation(fields: [categoriaId], references: [id])
+  marcaEntidad Marca?     @relation(fields: [marcaId], references: [id])
+  meta         Json?
+
   creadoEn      DateTime @default(now())
   actualizadoEn DateTime @updatedAt
 
@@ -106,6 +116,20 @@ model Producto {
   favoritos    Favorito[]
   Proveedor    Proveedor?    @relation(fields: [proveedorId], references: [id])
   proveedorId  String?
+  Lead         Lead[]
+}
+
+// Clasificaciones para productos (opcional, para mapear datos del dump SQL)
+model Categoria {
+  id        String     @id @default(cuid())
+  nombre    String     @unique
+  productos Producto[]
+}
+
+model Marca {
+  id        String     @id @default(cuid())
+  nombre    String     @unique
+  productos Producto[]
 }
 
 // --- TABLAS RELACIONALES Y DE TRANSACCIONES ---
@@ -224,4 +248,105 @@ model Proveedor {
   nombre       String     @unique
   infoContacto String?
   productos    Producto[] // Un proveedor puede distribuir muchos productos
+}
+
+// Modelo para banners publicitarios
+model Banner {
+  id            String    @id @default(cuid())
+  titulo        String    @db.VarChar(200)
+  descripcion   String?   @db.Text
+  imagen        String    @db.VarChar(500) // URL de la imagen
+  enlace        String?   @db.VarChar(500) // URL de destino al hacer click
+  orden         Int       @default(0) // Orden de visualización
+  activo        Boolean   @default(true)
+  fechaInicio   DateTime?
+  fechaFin      DateTime?
+  creadoEn      DateTime  @default(now())
+  actualizadoEn DateTime  @updatedAt
+
+  @@index([activo, orden])
+}
+
+// --- MODELOS PARA CHATBOT WHATSAPP ---
+
+enum EstadoLead {
+  PENDIENTE_LLAMADA
+  CONTACTADO_INTERESADO
+  CONTACTADO_NO_INTERESADO
+  NO_CONTESTA
+  PAGADO
+  CANCELADO
+  REASIGNADO
+}
+
+enum PrioridadLead {
+  ALTA
+  MEDIA
+  BAJA
+}
+
+// Leads generados por el chatbot de WhatsApp
+model Lead {
+  id               String                @id @default(cuid())
+  nombre           String                @db.VarChar(200)
+  telefono         String                @db.VarChar(20)
+  producto         String                @db.VarChar(300)
+  productoId       String?
+  producto_rel     Producto?             @relation(fields: [productoId], references: [id])
+  origen           String                @default("WhatsApp Bot") @db.VarChar(50)
+  estado           EstadoLead            @default(PENDIENTE_LLAMADA)
+  prioridad        PrioridadLead         @default(ALTA)
+  vendedorAsignado String?
+  vendedor         Usuario?              @relation("UsuarioLeads", fields: [vendedorAsignado], references: [id])
+  conversacionId   String?
+  conversacion     ConversacionWhatsApp? @relation(fields: [conversacionId], references: [id])
+  notas            String?               @db.Text
+  intentosLlamada  Int                   @default(0)
+  ultimoContacto   DateTime?
+  fechaLlamada     DateTime?
+  creadoEn         DateTime              @default(now())
+  actualizadoEn    DateTime              @updatedAt
+
+  notificaciones NotificacionVendedor[]
+
+  @@index([estado, prioridad])
+  @@index([vendedorAsignado])
+  @@index([telefono])
+  @@index([creadoEn])
+}
+
+// Conversaciones de WhatsApp
+model ConversacionWhatsApp {
+  id              String   @id @default(cuid())
+  telefono        String   @unique @db.VarChar(20)
+  mensajes        Json // Array de mensajes: [{tipo, texto, timestamp}]
+  estadoBot       String   @default("SALUDO") @db.VarChar(50) // Estado actual del bot
+  datosCapturados Json? // Datos capturados: {nombre, telefono, producto}
+  estado          String   @default("activa") @db.VarChar(20)
+  creadoEn        DateTime @default(now())
+  actualizadoEn   DateTime @updatedAt
+
+  leads Lead[]
+
+  @@index([telefono])
+  @@index([estado])
+  @@index([actualizadoEn])
+}
+
+// Notificaciones a vendedores
+model NotificacionVendedor {
+  id         String   @id @default(cuid())
+  vendedorId String
+  vendedor   Usuario  @relation("UsuarioNotificaciones", fields: [vendedorId], references: [id])
+  leadId     String
+  lead       Lead     @relation(fields: [leadId], references: [id])
+  tipo       String   @db.VarChar(20) // EMAIL, SMS, PUSH, DASHBOARD
+  mensaje    String?  @db.Text
+  enviado    Boolean  @default(false)
+  leido      Boolean  @default(false)
+  creadoEn   DateTime @default(now())
+
+  @@index([vendedorId, leido])
+  @@index([leadId])
+  @@index([creadoEn])
 }
