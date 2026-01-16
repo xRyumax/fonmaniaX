@@ -1,0 +1,373 @@
+% Capítulo 2: Plan del Proyecto de Innovación
+\chapter{PLAN DEL PROYECTO DE INNOVACIÓN}
+
+\section{Introducción}
+El plan del proyecto define el problema técnico identificado en Fonmania, establece los objetivos del proyecto de innovación y proporciona las bases teóricas necesarias para una dirección clara y organizada. Este capítulo documenta el proceso de identificación del problema mediante herramientas de calidad y establece el marco conceptual para la solución propuesta.
+
+\section{Identificación del Problema Técnico en la Empresa}
+
+\subsection{Descripción del Problema}
+Los clientes de Fonmania enfrentan dificultades significativas para seleccionar el celular adecuado entre la amplia variedad de opciones disponibles. Esta problemática impacta directamente en la tasa de conversión de la plataforma, generando:
+
+\begin{itemize}
+    \item Alta tasa de abandono del carrito de compras (aproximadamente 65\%)
+    \item Tiempo promedio de decisión de compra elevado (38 minutos)
+    \item Consultas repetitivas al equipo de soporte
+    \item Insatisfacción por falta de guía personalizada
+    \item Comparaciones manuales tediosas entre productos
+\end{itemize}
+
+La ausencia de un sistema de recomendación personalizado y la sobrecarga de información técnica dificultan que los usuarios tomen decisiones informadas de manera eficiente.
+
+\subsection{Trabajo en Equipo}
+Para abordar esta problemática, se conformó el equipo de mejora \textbf{``Somos Fonmania''}, integrado por:
+
+\begin{table}[h]
+\centering
+\caption{Equipo de Mejora}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Nombre} & \textbf{Rol} & \textbf{Responsabilidad} \\
+\hline
+Mauricio Rossello & Desarrollador Full-Stack & Implementación técnica \\
+\hline
+Equipo Fonmania & Stakeholders & Validación y feedback \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Lluvia de Ideas}
+El equipo realizó sesiones de brainstorming para identificar las causas raíz del problema. Las ideas generadas fueron:
+
+\subsubsection{Causas Identificadas}
+\begin{enumerate}
+    \item \textbf{Ausencia de asistente online}: No existe una herramienta que guíe al usuario en la selección.
+    \item \textbf{Filtros técnicos complejos}: Los filtros actuales requieren conocimiento técnico avanzado.
+    \item \textbf{Saturación de opciones}: Catálogo extenso sin jerarquización clara.
+    \item \textbf{Comparación manual}: Los usuarios deben comparar productos manualmente.
+    \item \textbf{Falta de personalización}: No se consideran las necesidades específicas del usuario.
+    \item \textbf{Información técnica abrumadora}: Especificaciones presentadas sin contexto.
+    \item \textbf{Sin recomendaciones inteligentes}: No hay sugerencias basadas en el perfil del usuario.
+    \item \textbf{Proceso de búsqueda largo}: Múltiples pasos para encontrar el producto ideal.
+    \item \textbf{Falta de gamificación}: Experiencia de compra poco atractiva.
+    \item \textbf{Sin asistencia en tiempo real}: Ausencia de chatbot o asistente virtual.
+\end{enumerate}
+
+\subsection{Diagrama de Afinidades}
+Las ideas generadas se agruparon en categorías temáticas para facilitar su análisis:
+
+\begin{table}[ht]
+    \centering
+    \caption{Diagrama de Afinidades}
+    \begin{tabular}{|l|p{10cm}|}
+        \hline
+        \textbf{Categoría} & \textbf{Ideas Relacionadas} \\
+        \hline
+        \textbf{Catálogo} & 
+        \begin{itemize}[leftmargin=*,nosep]
+            \item Catálogo extenso y abrumador
+            \item Búsqueda lenta y poco eficiente
+            \item Falta de jerarquización de productos
+        \end{itemize} \\
+        \hline
+        \textbf{Usabilidad} & 
+        \begin{itemize}[leftmargin=*,nosep]
+            \item Interacción poco atractiva
+            \item Sin guía visual clara
+            \item Proceso de compra complejo
+        \end{itemize} \\
+        \hline
+        \textbf{Búsqueda y Filtros} & 
+        \begin{itemize}[leftmargin=*,nosep]
+            \item Filtros técnicos incomprensibles
+            \item Jerga técnica para usuarios no expertos
+            \item Múltiples pasos para filtrar
+        \end{itemize} \\
+        \hline
+        \textbf{Personalización} & 
+        \begin{itemize}[leftmargin=*,nosep]
+            \item Sin asistente personalizado
+            \item Sin recomendaciones basadas en perfil
+            \item Falta de consideración de necesidades específicas
+        \end{itemize} \\
+        \hline
+        \textbf{Interacción} & 
+        \begin{itemize}[leftmargin=*,nosep]
+            \item Alto abandono del carrito
+            \item Comparación difícil entre productos
+            \item Falta de engagement
+        \end{itemize} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Matriz de Priorización}
+Se evaluaron los problemas identificados según tres criterios: Frecuencia, Impacto y Factibilidad de solución.
+
+\begin{table}[ht]
+    \centering
+    \caption{Matriz de Priorización Consolidada}
+    \begin{tabular}{|l|c|c|c|c|}
+        \hline
+        \textbf{Problema} & \textbf{Frecuencia} & \textbf{Impacto} & \textbf{Factibilidad} & \textbf{Total} \\
+        \hline
+        Catálogo extenso & 8 & 4 & 6 & 18 \\
+        \hline
+        Usabilidad & 8 & 10 & 10 & 28 \\
+        \hline
+        Búsqueda y filtros & 10 & 10 & 8 & 28 \\
+        \hline
+        \textbf{Personalización} & \textbf{10} & \textbf{10} & \textbf{10} & \textbf{30} \\
+        \hline
+        Interacción & 4 & 2 & 6 & 12 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\textbf{Conclusión}: La \textbf{falta de personalización} es el problema prioritario a resolver, con el mayor puntaje (30 puntos).
+
+\section{Objetivos del Proyecto de Innovación}
+
+\subsection{Objetivo General}
+Aumentar la tasa de conversión de la plataforma Fonmania mediante la implementación de una \textbf{Plataforma Interactiva de Selección de Celulares Asistida por IA}, que proporcione recomendaciones personalizadas y mejore la experiencia de compra del usuario.
+
+\subsection{Objetivos Específicos}
+\begin{enumerate}
+    \item \textbf{Desarrollar un módulo interactivo} que guíe al usuario mediante preguntas simples y comprensibles sobre sus necesidades y preferencias.
+    
+    \item \textbf{Integrar la API de Gemini} para procesar las respuestas del usuario y generar recomendaciones precisas basadas en inteligencia artificial.
+    
+    \item \textbf{Implementar gamificación} inspirada en Duolingo, utilizando las mascotas de la empresa para hacer el proceso más atractivo y divertido.
+    
+    \item \textbf{Crear un sistema de ranking} de celulares más deseados y recomendaciones personalizadas basadas en el perfil del usuario.
+    
+    \item \textbf{Incrementar la tasa de conversión} en al menos un 20\% durante los primeros 3 meses posteriores a la implementación.
+    
+    \item \textbf{Reducir el tiempo promedio de compra} de 38 minutos a aproximadamente 22 minutos (reducción del 42\%).
+    
+    \item \textbf{Disminuir la tasa de abandono del carrito} en un 30\% mediante una experiencia de selección más fluida.
+    
+    \item \textbf{Automatizar el 70\% de las consultas} repetitivas mediante el asistente inteligente.
+\end{enumerate}
+
+\section{Antecedentes}
+
+\subsection{Estudios Previos}
+La implementación de sistemas de recomendación con IA en e-commerce ha demostrado resultados positivos en diversos contextos:
+
+\subsubsection{Pérez (2021) - Personalización en E-commerce}
+Estudio realizado en plataformas de comercio electrónico en América Latina que demuestra:
+\begin{itemize}
+    \item Incremento del 25\% en conversión con sistemas de recomendación
+    \item Reducción del 35\% en tiempo de decisión de compra
+    \item Mejora del 40\% en satisfacción del cliente
+\end{itemize}
+
+\subsubsection{González (2022) - Gamificación en Plataformas Digitales}
+Investigación sobre el impacto de la gamificación en la experiencia del usuario:
+\begin{itemize}
+    \item Aumento del 50\% en engagement del usuario
+    \item Incremento del 30\% en tiempo de permanencia en la plataforma
+    \item Mejora del 45\% en tasa de retorno de usuarios
+\end{itemize}
+
+\subsubsection{Vásquez (2023) - LLMs en Atención al Cliente}
+Análisis del uso de modelos de lenguaje grandes (LLMs) en e-commerce:
+\begin{itemize}
+    \item Automatización del 70\% de consultas repetitivas
+    \item Reducción del 60\% en costos de atención al cliente
+    \item Satisfacción del cliente superior al 85\%
+    \item Capacidad de atención tipo vendedor personalizado
+\end{itemize}
+
+\subsection{Tecnologías Emergentes}
+\begin{itemize}
+    \item \textbf{Google Gemini API}: Modelo de IA multimodal para procesamiento de lenguaje natural
+    \item \textbf{Next.js 15}: Framework moderno para aplicaciones web de alto rendimiento
+    \item \textbf{React 19}: Biblioteca para interfaces de usuario interactivas
+    \item \textbf{Prisma ORM}: Gestión eficiente de bases de datos
+\end{itemize}
+
+\section{Justificación}
+
+\subsection{Justificación Técnica}
+La solución propuesta se fundamenta en tecnologías modernas y probadas:
+
+\begin{itemize}
+    \item \textbf{Stack Tecnológico}: Next.js 15, React 19, TypeScript, Prisma ORM, PostgreSQL
+    \item \textbf{Inteligencia Artificial}: Integración con Gemini API para procesamiento de lenguaje natural
+    \item \textbf{Arquitectura Escalable}: Diseño modular que permite crecimiento futuro
+    \item \textbf{Rendimiento}: Optimización con SSR, caching y code splitting
+    \item \textbf{Seguridad}: Implementación de JWT, validación de datos y protección CSRF
+\end{itemize}
+
+\subsection{Justificación Económica}
+El proyecto presenta un retorno de inversión favorable:
+
+\begin{itemize}
+    \item \textbf{Inversión inicial}: S/ 6,160
+    \item \textbf{Beneficio mensual neto}: S/ 5,750
+    \item \textbf{Payback}: Aproximadamente 1.1 meses
+    \item \textbf{ROI a 12 meses}: 1,020\%
+    \item \textbf{Reducción de costos operativos}: 40\% en atención al cliente
+    \item \textbf{Incremento proyectado de ventas}: 20-25\%
+\end{itemize}
+
+\subsection{Justificación Estratégica}
+La implementación del asistente IA proporciona ventajas competitivas:
+
+\begin{itemize}
+    \item \textbf{Diferenciación}: Primera plataforma en Perú con asistente IA gamificado para celulares
+    \item \textbf{Posicionamiento}: Líder en innovación tecnológica en e-commerce local
+    \item \textbf{Fidelización}: Experiencia única que genera lealtad del cliente
+    \item \textbf{Escalabilidad}: Base para futuras innovaciones (AR, blockchain, etc.)
+    \item \textbf{Competitividad}: Ventaja sobre marketplaces tradicionales
+\end{itemize}
+
+\section{Marco Teórico y Conceptual}
+
+\subsection{Inteligencia Artificial}
+
+\subsubsection{Modelos de Lenguaje Grandes (LLMs)}
+Los Large Language Models son sistemas de IA entrenados con grandes volúmenes de texto que pueden:
+\begin{itemize}
+    \item Comprender y generar lenguaje natural
+    \item Interpretar intenciones y contexto
+    \item Proporcionar respuestas coherentes y relevantes
+    \item Adaptarse a diferentes dominios de conocimiento
+\end{itemize}
+
+\textbf{Gemini API}: Modelo multimodal de Google que integra:
+\begin{itemize}
+    \item Procesamiento de lenguaje natural (NLP)
+    \item Comprensión de contexto conversacional
+    \item Generación de recomendaciones personalizadas
+    \item Capacidad de razonamiento sobre productos
+\end{itemize}
+
+\subsubsection{Procesamiento de Lenguaje Natural (NLP)}
+Técnicas que permiten a las máquinas entender el lenguaje humano:
+\begin{itemize}
+    \item \textbf{Análisis semántico}: Comprensión del significado
+    \item \textbf{Extracción de entidades}: Identificación de conceptos clave
+    \item \textbf{Análisis de sentimiento}: Detección de emociones y preferencias
+    \item \textbf{Generación de texto}: Creación de respuestas naturales
+\end{itemize}
+
+\subsection{Experiencia de Usuario (UX)}
+
+\subsubsection{Principios de UX}
+\begin{itemize}
+    \item \textbf{Usabilidad}: Facilidad de uso y aprendizaje
+    \item \textbf{Accesibilidad}: Diseño inclusivo para todos los usuarios
+    \item \textbf{Consistencia}: Patrones de interacción coherentes
+    \item \textbf{Feedback}: Respuesta inmediata a las acciones del usuario
+    \item \textbf{Simplicidad}: Reducción de complejidad innecesaria
+\end{itemize}
+
+\subsubsection{Diseño Conversacional}
+Principios para interfaces de chat efectivas:
+\begin{itemize}
+    \item Lenguaje natural y comprensible
+    \item Preguntas claras y concisas
+    \item Opciones limitadas para evitar sobrecarga
+    \item Confirmación de entradas del usuario
+    \item Capacidad de corrección y navegación
+\end{itemize}
+
+\subsection{Gamificación}
+
+\subsubsection{Definición}
+La gamificación es la aplicación de elementos y mecánicas de juego en contextos no lúdicos para aumentar el engagement y la motivación del usuario.
+
+\subsubsection{Elementos de Gamificación}
+\begin{itemize}
+    \item \textbf{Puntos y recompensas}: Sistema de incentivos
+    \item \textbf{Niveles y progreso}: Visualización del avance
+    \item \textbf{Desafíos}: Tareas interactivas y divertidas
+    \item \textbf{Feedback inmediato}: Respuestas visuales y sonoras
+    \item \textbf{Narrativa}: Historia que guía la experiencia
+    \item \textbf{Personajes}: Mascotas o avatares que acompañan
+\end{itemize}
+
+\subsubsection{Caso de Estudio: Duolingo}
+Duolingo es referente en gamificación educativa:
+\begin{itemize}
+    \item Mascota (Duo) que guía el aprendizaje
+    \item Sistema de rachas y recompensas
+    \item Lecciones cortas y progresivas
+    \item Animaciones y celebraciones
+    \item Feedback positivo constante
+\end{itemize}
+
+\textbf{Aplicación en Fonmania}: Adaptación de estos principios para la selección de celulares, utilizando las mascotas de la empresa.
+
+\subsection{E-commerce y Conversión}
+
+\subsubsection{Tasa de Conversión}
+Métrica clave que mide el porcentaje de visitantes que completan una compra:
+\[
+\text{Tasa de Conversión} = \frac{\text{Número de Compras}}{\text{Número de Visitantes}} \times 100\%
+\]
+
+\subsubsection{Factores que Afectan la Conversión}
+\begin{itemize}
+    \item \textbf{Sobrecarga de información}: Exceso de opciones paraliza la decisión
+    \item \textbf{Falta de confianza}: Ausencia de guía o recomendaciones
+    \item \textbf{Proceso complejo}: Múltiples pasos desalientan la compra
+    \item \textbf{Tiempo de decisión}: Mayor tiempo aumenta probabilidad de abandono
+    \item \textbf{Personalización}: Falta de adaptación a necesidades específicas
+\end{itemize}
+
+\subsubsection{Estrategias de Mejora}
+\begin{itemize}
+    \item Simplificación del proceso de compra
+    \item Recomendaciones personalizadas
+    \item Reducción de fricción en la toma de decisiones
+    \item Asistencia en tiempo real
+    \item Gamificación para aumentar engagement
+\end{itemize}
+
+\subsection{Sistemas de Recomendación}
+
+\subsubsection{Tipos de Recomendación}
+\begin{enumerate}
+    \item \textbf{Filtrado Colaborativo}: Basado en comportamiento de usuarios similares
+    \item \textbf{Filtrado por Contenido}: Basado en características de los productos
+    \item \textbf{Híbrido}: Combinación de ambos enfoques
+    \item \textbf{Basado en IA}: Utiliza modelos de aprendizaje automático
+\end{enumerate}
+
+\subsubsection{Implementación en Fonmania}
+El sistema propuesto utiliza un enfoque híbrido:
+\begin{itemize}
+    \item \textbf{Conversacional}: Preguntas directas sobre necesidades
+    \item \textbf{IA (Gemini)}: Procesamiento inteligente de respuestas
+    \item \textbf{Filtrado}: Aplicación de criterios técnicos y de presupuesto
+    \item \textbf{Ranking}: Priorización basada en popularidad y afinidad
+\end{itemize}
+
+\section{Alcance del Proyecto}
+
+\subsection{Dentro del Alcance}
+\begin{itemize}
+    \item Desarrollo del asistente interactivo con IA
+    \item Integración con Gemini API
+    \item Implementación de gamificación
+    \item Sistema de recomendaciones personalizadas
+    \item Ranking de productos más deseados
+    \item Interfaz conversacional responsive
+    \item Métricas y analytics de uso
+\end{itemize}
+
+\subsection{Fuera del Alcance}
+\begin{itemize}
+    \item Rediseño completo de la plataforma
+    \item Integración con realidad aumentada (AR)
+    \item Aplicación móvil nativa
+    \item Sistema de reviews y ratings
+    \item Programa de fidelización
+\end{itemize}
+
+\section{Conclusiones del Capítulo}
+El análisis realizado mediante herramientas de calidad (lluvia de ideas, diagrama de afinidades, matriz de priorización) identificó la \textbf{falta de personalización} como el problema prioritario a resolver. Los objetivos del proyecto están claramente definidos y alineados con las necesidades del negocio. El marco teórico proporciona las bases conceptuales para la implementación de una solución innovadora basada en IA, gamificación y principios de UX. Los antecedentes y la justificación demuestran la viabilidad técnica, económica y estratégica del proyecto.
