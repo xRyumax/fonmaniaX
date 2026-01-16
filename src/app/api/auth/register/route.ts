@@ -1,8 +1,16 @@
 import { PrismaClient } from '@prisma/client';
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 
 const prisma = new PrismaClient();
+
+// Asegúrate de tener JWT_SECRET en tu archivo .env
+const JWT_SECRET = process.env.JWT_SECRET as string;
+
+if (!JWT_SECRET) {
+  throw new Error('La variable de entorno JWT_SECRET no está definida.');
+}
 
 export async function POST(request: Request) {
   try {
@@ -34,20 +42,43 @@ export async function POST(request: Request) {
     const salt = await bcrypt.genSalt(10);
     const hashPassword = await bcrypt.hash(password, salt);
 
-    // 4. Crear el nuevo cliente en la base de datos
-    const nuevoCliente = await prisma.cliente.create({
-      data: {
-        nombre,
-        email,
-        dni,
-        hashPassword,
-        telefono: telefono || null, // Guardar null si el teléfono no se proporciona
-      },
+    // 4. Crear el nuevo cliente y, opcionalmente, su teléfono, dentro de una transacción
+    const nuevoCliente = await prisma.$transaction(async (tx) => {
+      const cliente = await tx.cliente.create({
+        data: {
+          nombre,
+          email,
+          dni,
+          hashPassword,
+        },
+      });
+
+      if (telefono) {
+        await tx.clienteTelefono.create({
+          data: {
+            numero: telefono,
+            clienteId: cliente.id,
+          },
+        });
+      }
+
+      return cliente;
     });
 
-    // 5. Devolver una respuesta exitosa (sin incluir datos sensibles)
+    // 5. Generar token JWT y devolverlo junto con datos públicos
+    const token = jwt.sign(
+      {
+        userId: nuevoCliente.id,
+        email: nuevoCliente.email,
+        nombre: nuevoCliente.nombre,
+      },
+      JWT_SECRET,
+      { expiresIn: '1h' }, // Igual que en /api/auth/login
+    );
+
     return NextResponse.json({
       message: '¡Usuario registrado exitosamente!',
+      token,
       user: {
         id: nuevoCliente.id,
         nombre: nuevoCliente.nombre,
