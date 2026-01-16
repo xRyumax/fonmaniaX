@@ -99,14 +99,17 @@ export default function DashboardPage() {
 
   return (
     <div className="container mx-auto p-4">
-      <h1 className="text-3xl font-bold mb-6">Nuestros Productos</h1>
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold mb-2">Nuestros Productos</h1>
+        <p className="text-gray-600">Descubre nuestra selección de {productos.length} productos destacados</p>
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {productos.map((producto) => {
           const isFavorito = favoritos.has(producto.id);
           return (
             <div key={producto.id} className="border rounded-lg shadow-lg overflow-hidden">
               <img 
-                src={producto.imagenes[0] || '/placeholder.png'}
+                src={producto.imagenes[0] || '/icono.png'}
                 alt={producto.nombre}
                 className="w-full h-48 object-cover"
               />

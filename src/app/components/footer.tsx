@@ -85,12 +85,12 @@ export function Footer() {
               <p className="flex items-center justify-center md:justify-start gap-2">
                 <Phone className="h-4 w-4" />
                 <a
-                  href="https://wa.me/+51935881969"
+                  href="https://wa.me/+14155238886"
                   target="_blank"
                   className="hover:text-white transition duration-200"
                   rel="noreferrer"
                 >
-                  +51 935 881 969
+                  +1 (415) 523-8886
                 </a>
               </p>
               <p className="text-gray-500 text-xs">(Click para Whatsapp)</p>

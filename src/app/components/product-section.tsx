@@ -6,6 +6,18 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+interface Product {
+  id: number;
+  name: string;
+  image: string;
+  price: number;
+  originalPrice: number;
+  rating: number;
+  reviews: number;
+  buyers: number;
+  badges: string[];
+}
+
 export function ProductSection() {
   const categories = [
     { name: "Celulares", count: 52, active: true },
@@ -15,7 +27,7 @@ export function ProductSection() {
     { name: "Otros", count: 1, active: false },
   ]
 
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -53,7 +65,7 @@ export function ProductSection() {
     }
   }, []);
 
-  const handleAddToCart = async (product) => {
+  const handleAddToCart = async (product: Product) => {
     if (!localStorage.getItem("token")) {
       alert("Debes iniciar sesión como cliente para comprar.");
       router.push("/login");
@@ -138,7 +150,7 @@ export function ProductSection() {
                 {/* Product Image */}
                 <div className="aspect-square mb-4 bg-gray-100 rounded-lg flex items-center justify-center">
                   <img
-                    src={product.image || "/placeholder.svg"}
+                    src={product.image || "/icono.png"}
                     alt={product.name}
                     className="w-full h-full object-contain rounded-lg"
                   />

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { CartProvider } from '@/context/CartContext';
+import { WhatsAppFloat } from '@/components/WhatsAppFloat';
+import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -15,7 +17,11 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body className="antialiased">
-        <CartProvider>{children}</CartProvider>
+        <CartProvider>
+          {children}
+          <WhatsAppFloat />
+          <Toaster />
+        </CartProvider>
       </body>
     </html>
   );
