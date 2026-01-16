@@ -50,8 +50,8 @@ export function CartSidebar() {
           </Button>
         </motion.div>
       </SheetTrigger>
-      <SheetContent className="w-[400px] sm:w-[540px] bg-gradient-to-br from-white to-gray-50">
-        <SheetHeader className="pb-6">
+      <SheetContent className="w-[400px] sm:w-[540px] bg-gradient-to-br from-white to-gray-50 flex flex-col">
+        <SheetHeader className="pb-6 flex-shrink-0">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -68,10 +68,10 @@ export function CartSidebar() {
             </div>
           </motion.div>
         </SheetHeader>
-        <div className="h-full flex flex-col">
+        <div className="flex-1 flex flex-col min-h-0">
           {cartItems.length === 0 ? (
             <motion.div 
-              className="flex-grow flex flex-col items-center justify-center text-center"
+              className="flex-1 flex flex-col items-center justify-center text-center"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2 }}
@@ -84,11 +84,12 @@ export function CartSidebar() {
             </motion.div>
           ) : (
             <>
-              <div className="flex-grow overflow-y-auto pr-2 space-y-4">
+              {/* Scrollable Products List */}
+              <div className="flex-1 overflow-y-auto pr-2 space-y-4 min-h-0">
                 <AnimatePresence>
                   {cartItems.map((item: CartItem, index) => (
                     <motion.div 
-                      key={item.id} 
+                      key={`${item.id}-${index}`}
                       className="bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-100"
                       initial={{ opacity: 0, x: -50 }}
                       animate={{ opacity: 1, x: 0 }}
@@ -99,7 +100,7 @@ export function CartSidebar() {
                       <div className="flex items-center gap-4">
                         <div className="relative">
                           <Image 
-                            src={item.imagen} 
+                            src={item.imagenes?.[0] || '/icono.png'} 
                             alt={item.nombre} 
                             width={80} 
                             height={80} 
@@ -152,44 +153,57 @@ export function CartSidebar() {
                   ))}
                 </AnimatePresence>
               </div>
+              
+              {/* Fixed Bottom Section - Subtotal and Buttons */}
               <motion.div 
-                className="border-t border-gray-200 pt-6 bg-gradient-to-r from-gray-50 to-white rounded-t-xl -mx-6 px-6 mt-4"
+                className="flex-shrink-0 border-t border-gray-200 pt-4 space-y-4 bg-white sticky bottom-0"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
               >
-                <div className="bg-white rounded-lg p-4 shadow-sm border border-gray-100 mb-4">
-                  <div className="flex justify-between items-center text-lg font-bold">
-                    <span className="text-gray-700">Subtotal:</span>
-                    <span className="text-2xl text-[#7100E4]">S/. {subtotal.toLocaleString('es-PE')}</span>
+                {/* Subtotal Section */}
+                <div className="bg-gradient-to-r from-gray-50 to-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                  <div className="flex justify-between items-center">
+                    <div className="flex flex-col">
+                      <span className="text-sm text-gray-500 uppercase tracking-wide font-medium">Subtotal</span>
+                      <span className="text-xs text-gray-400">Impuestos incluidos</span>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-3xl font-bold text-[#7100E4] tracking-tight">
+                        S/. {subtotal.toLocaleString('es-PE')}
+                      </span>
+                    </div>
                   </div>
                 </div>
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  <Button 
-                    onClick={handleCheckout} 
-                    className="w-full bg-gradient-to-r from-[#7100E4] to-[#9333EA] hover:from-[#5A00B8] hover:to-[#7C3AED] text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300" 
-                    size="lg"
+                {/* Action Buttons */}
+                <div className="space-y-3">
+                  <motion.div
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                   >
-                    <CreditCard className="mr-2 h-5 w-5" />
-                    Proceder al Pago
-                  </Button>
-                </motion.div>
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  <Button 
-                    variant="outline" 
-                    className="w-full mt-3 border-2 border-gray-300 hover:border-red-400 hover:text-red-600 hover:bg-red-50 transition-all duration-300 rounded-xl" 
-                    onClick={clearCart}
+                    <Button 
+                      onClick={handleCheckout} 
+                      className="w-full bg-gradient-to-r from-[#7100E4] to-[#9333EA] hover:from-[#5A00B8] hover:to-[#7C3AED] text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-lg" 
+                      size="lg"
+                    >
+                      <CreditCard className="mr-2 h-5 w-5" />
+                      Proceder al Pago
+                    </Button>
+                  </motion.div>
+                  <motion.div
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                   >
-                    <Trash2 className="mr-2 h-4 w-4" />
-                    Vaciar Carrito
-                  </Button>
-                </motion.div>
+                    <Button 
+                      variant="outline" 
+                      className="w-full border-2 border-gray-300 hover:border-red-400 hover:text-red-600 hover:bg-red-50 transition-all duration-300 rounded-xl py-3" 
+                      onClick={clearCart}
+                    >
+                      <Trash2 className="mr-2 h-4 w-4" />
+                      Vaciar Carrito
+                    </Button>
+                  </motion.div>
+                </div>
               </motion.div>
             </>
           )}

@@ -13,7 +13,7 @@ export function LocationSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <div className="rounded-lg overflow-hidden shadow-lg border-2 border-[#7100E4]">
             <img
-              src="/placeholder.svg?height=400&width=600"
+              src="/logo_footer.png"
               alt="Tienda Fonmania Móvil"
               className="w-full h-64 md:h-80 object-cover"
             />

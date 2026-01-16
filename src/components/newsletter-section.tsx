@@ -23,6 +23,17 @@ export function NewsletterSection() {
             Suscribirme
           </Button>
         </form>
+        {/* Video al final de la sección */}
+        <div className="mt-8 flex justify-center">
+          <video
+            src="/video1.mp4"
+            className="w-full max-w-4xl rounded-lg shadow-lg"
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        </div>
       </div>
     </section>
   )
